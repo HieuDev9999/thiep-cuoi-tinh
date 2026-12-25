@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp Cưới Tĩnh: làm thiệp cưới thành một file HTML</title>
+<meta name="description" content="Điền bên trái, xem thiệp ngay bên phải, tải về một file HTML chứa đủ ảnh, nhạc và phông chữ. Không cần máy chủ, không cần tài khoản.">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231b1f1e' d='M0 0h32v32H0z'/%3E%3Cpath d='M12 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14z' fill='none' stroke='%23fbfbfa' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="nhay" href="#form">Tới phần điền thông tin</a>
+<header class="dau">
+  <p class="hieu"><svg viewBox="0 0 34 24" width="34" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M17.200 5.300a8.500 8.500 0 1 1 0 13.400"/></svg><span>Thiệp Cưới Tĩnh</span></p>
+  <p class="luu" id="luu" role="status"></p>
+  <div class="dau-nut">
+    <button type="button" class="b nhe" id="sao-luu">Sao lưu</button>
+    <label class="b nhe" for="khoi-phuc" id="kp-nhan">Khôi phục</label><input type="file" id="khoi-phuc" class="an" accept=".json,application/json">
+    <button type="button" class="b nhe lam-moi" id="lam-moi">Thiệp mới</button>
+    <button type="button" class="b chinh mo-xuat">Xuất thiệp</button>
+  </div>
+</header>
+
+<div class="ban">
+  <section class="ke" aria-labelledby="ke-t"><h2 id="ke-t">Mẫu thiệp</h2><div class="ke-ds" id="ke" role="radiogroup" aria-labelledby="ke-t"></div></section>
+  <main class="soan" id="form" tabindex="-1">
+    <h1 class="an">Soạn thiệp cưới</h1>
+    <div class="mau-bao" id="mau-bao"><p><b>Đây là dữ liệu mẫu.</b> Tên, địa chỉ và tài khoản đều không có thật.</p><button type="button" class="b" id="xoa-mau">Xóa mẫu, điền thiệp của bạn</button></div>
+    <p class="loi" id="loi-chung" role="alert" hidden></p>
+
+    <nav class="muc" aria-label="Các phần của thiệp"><div class="muc-day" id="muc"></div></nav>
+
+    <section id="f-doi" data-ten="Đôi mình"><h2>Đôi mình và hai nhà</h2>
+      <fieldset class="chon"><legend>Tên đứng trước</legend><label><input type="radio" name="first" value="groom" data-k="first"><span>Chú rể</span></label><label><input type="radio" name="first" value="bride" data-k="first"><span>Cô dâu</span></label></fieldset>
+      <div class="doi-cot">
+        <div data-go="nha"><h3>Chú rể</h3>
+          <p class="t"><label for="g-name">Họ và tên</label><input id="g-name" data-k="groom.name" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="g-short">Tên trên bìa</label><input id="g-short" data-k="groom.short" maxlength="40" data-short="groom" autocomplete="off"></p>
+          <p class="t"><label for="g-father">Tên cha</label><input id="g-father" data-k="groom.father" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="g-mother">Tên mẹ</label><input id="g-mother" data-k="groom.mother" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="g-home">Quê hoặc nơi ở</label><input id="g-home" data-k="groom.home" maxlength="90" autocomplete="off"></p></div>
+        <div data-go="nha"><h3>Cô dâu</h3>
+          <p class="t"><label for="b-name">Họ và tên</label><input id="b-name" data-k="bride.name" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="b-short">Tên trên bìa</label><input id="b-short" data-k="bride.short" maxlength="40" data-short="bride" autocomplete="off"></p>
+          <p class="t"><label for="b-father">Tên cha</label><input id="b-father" data-k="bride.father" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="b-mother">Tên mẹ</label><input id="b-mother" data-k="bride.mother" maxlength="90" autocomplete="off"></p>
+          <p class="t"><label for="b-home">Quê hoặc nơi ở</label><input id="b-home" data-k="bride.home" maxlength="90" autocomplete="off"></p></div>
+      </div>
+      <div data-go="hero"><p class="t"><label for="invite">Câu mời trên bìa</label><input id="invite" data-k="invite" maxlength="120"></p>
+      <p class="t"><label for="intro">Lời dẫn</label><textarea id="intro" data-k="intro" rows="2" maxlength="400"></textarea></p></div>
+    </section>
+
+    <section id="f-le" data-ten="Ngày và lễ" data-go="le"><h2>Ngày và lễ</h2><p class="dan">Lễ được chọn làm ngày chính sẽ hiện trên bìa và đếm ngược. Ngày âm tính theo giờ Việt Nam.</p><div id="ds-le"></div></section>
+
+    <section id="f-chuyen" data-ten="Câu chuyện" data-go="chuyen"><h2>Câu chuyện</h2><div id="ds-chuyen"></div><button type="button" class="b" id="them-chuyen">Thêm một mốc</button></section>
+
+    <section id="f-anh" data-ten="Ảnh" data-go="anh"><h2>Ảnh</h2><p class="dan">Ảnh được thu nhỏ ngay trên máy bạn, cạnh dài tối đa 1600 điểm ảnh. Chỉ dùng ảnh bạn có quyền dùng.</p>
+      <label class="tha" id="tha" for="chon-anh"><svg viewBox="0 0 48 36" width="48" height="36" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.500h32v25H2z"/><path d="M8 8.500v-6h38v25H34"/><path d="M2 28l9-9 7 7 5-5 11 10"/><circle cx="25" cy="15" r="2.500"/></svg><span><b>Chọn ảnh</b> hoặc kéo thả vào đây</span></label><input type="file" id="chon-anh" class="an" accept="image/*" multiple>
+      <p class="loi" id="loi-anh" role="alert" hidden></p><ul class="ds-anh" id="ds-anh"></ul>
+      <label class="gat"><input type="checkbox" data-k="art"><span>Khi chưa có ảnh, dùng tranh vẽ sẵn của mẫu thiệp</span></label></section>
+
+    <section id="f-nhac" data-ten="Nhạc" data-go="hero"><h2>Nhạc nền</h2><p class="dan">Nhạc chỉ phát sau khi khách chạm mở thiệp, và luôn có nút tắt. Chỉ dùng bản nhạc bạn có quyền dùng.</p><div id="nhac-o"></div><input type="file" id="chon-nhac" class="an" accept="audio/*"><p class="loi" id="loi-nhac" role="alert" hidden></p></section>
+
+    <section id="f-mung" data-ten="Mừng cưới" data-go="mung"><h2>Mừng cưới</h2>
+      <label class="gat"><input type="checkbox" data-k="gift.on" data-mo="mung-o"><span>Đặt mã VietQR trong thiệp, khách chạm mới hiện</span></label>
+      <div id="mung-o"><div class="doi-cot"><div data-bank="groom"><h3>Nhà trai</h3></div><div data-bank="bride"><h3>Nhà gái</h3></div></div>
+      <p class="t"><label for="gift-note">Lời nhắn đi kèm</label><textarea id="gift-note" data-k="gift.note" rows="2" maxlength="300"></textarea></p></div></section>
+
+    <section id="f-hoi" data-ten="Phản hồi" data-go="hoi"><h2>Phản hồi của khách</h2><p class="dan">Khách điền tên và số người, thiệp soạn thành một tin nhắn để khách tự gửi lại cho bạn qua Zalo, Messenger hay SMS. Không có dữ liệu nào đi qua máy chủ.</p>
+      <label class="gat"><input type="checkbox" data-k="rsvp.on" data-mo="hoi-o"><span>Có phần phản hồi</span></label>
+      <div id="hoi-o"><p class="t ngan"><label for="r-dl">Xin trả lời trước ngày</label><input id="r-dl" type="date" data-k="rsvp.deadline"></p><p class="t"><label for="r-note">Lời nhắn</label><input id="r-note" data-k="rsvp.note" maxlength="300"></p></div>
+      <p class="t" data-go="ket"><label for="thanks">Lời cảm ơn cuối thiệp</label><textarea id="thanks" data-k="thanks" rows="2" maxlength="300"></textarea></p></section>
+
+    <section id="f-khach" data-ten="Gửi khách"><h2>Link riêng cho từng khách</h2><p class="dan">Đăng file thiệp lên web trước, rồi dán địa chỉ vào đây. Mỗi khách nhận một link, mở ra thấy tên mình trên bìa.</p>
+      <p class="t"><label for="s-url">Địa chỉ web của thiệp</label><input id="s-url" data-k="send.url" inputmode="url" placeholder="https://" maxlength="2000" aria-describedby="loi-url"></p><p class="loi" id="loi-url" role="alert" hidden></p>
+      <p class="t"><label for="s-guests">Danh sách khách, mỗi dòng một khách</label><textarea id="s-guests" data-k="send.guests" rows="6" spellcheck="false"></textarea></p>
+      <p class="t"><label for="s-tpl">Mẫu tin nhắn</label><textarea id="s-tpl" data-k="send.template" rows="4" maxlength="1500"></textarea><small>Tự thay: {khách}, {đôi}, {ngày}, {link}</small></p>
+      <div id="khach-ra" aria-live="polite"></div></section>
+    <p class="cuoi"><button type="button" class="b lam-moi">Xóa hết, làm thiệp mới</button></p>
+  </main>
+
+  <aside class="san-khau" id="san-khau" aria-label="Xem trước thiệp">
+    <button type="button" class="b dong-xem" id="dong-xem">Quay lại soạn</button>
+    <div class="may-o"><div class="may" id="may"><div class="kinh" id="kinh"><iframe id="xem" title="Thiệp xem trước" tabindex="0"></iframe></div></div></div>
+    <div class="duoi-may"><button type="button" class="b nhe" id="tu-bia">Xem lại từ bìa</button><button type="button" class="b nhe" id="co-lon">Mở trong thẻ mới</button></div>
+  </aside>
+</div>
+
+<div class="day-nut"><button type="button" class="b" id="xem-dt">Xem thiệp</button><button type="button" class="b chinh mo-xuat">Xuất thiệp</button></div>
+
+<dialog id="hop-xuat" aria-labelledby="hx-t"><form method="dialog" class="hop"><div class="hop-dau"><h2 id="hx-t">Xuất thiệp</h2><button class="b tron" aria-label="Đóng"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="thieu"></div>
+  <div class="can"><p><span>Dung lượng ước tính</span><b id="can-so"></b></p><div class="can-thanh"><i id="can-i"></i><span></span></div><p class="can-loi" id="can-loi"></p></div>
+  <button type="button" class="b chinh to" id="tai">Tải file thiệp</button>
+  <div id="xong" role="status"></div></form></dialog>
+
+<dialog id="hop-khung" aria-labelledby="hk-t"><form method="dialog" class="hop"><div class="hop-dau"><h2 id="hk-t">Canh khung ảnh</h2><button class="b">Xong</button></div><p class="dan">Chạm vào phần quan trọng nhất của ảnh. Mẫu thiệp cắt ảnh kiểu nào thì phần đó vẫn nằm trong khung.</p>
+  <div class="khung-to" id="khung-to"><img id="khung-anh" alt="Ảnh đang canh"><i id="khung-diem"></i></div>
+  <div class="khung-thu" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+  <div class="doi-cot"><p class="t"><label for="kx">Trái, phải</label><input type="range" id="kx" min="0" max="100"></p><p class="t"><label for="ky">Trên, dưới</label><input type="range" id="ky" min="0" max="100"></p></div></form></dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button"></button></div>
+<noscript><p class="loi" style="padding:20px">Công cụ này cần JavaScript để dựng thiệp. Bạn bật JavaScript rồi tải lại trang nhé.</p></noscript>
+
+<script src="fonts-data.js" data-ban-roi></script>
+<script src="lib/motion.js"></script>
+<script src="lib/qrcode-generator.js"></script>
+<script src="lib/vietqr.js"></script>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="card-css.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

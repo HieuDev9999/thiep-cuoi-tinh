@@ -1,0 +1,9 @@
+{
+  "name": "thiep-cuoi-tinh",
+  "version": "1.0.0",
+  "description": "Làm thiệp cưới online ngay trong trình duyệt, xuất ra một file HTML chứa đủ ảnh, nhạc và phông chữ. Bốn mẫu: sơn mài, pháp lam, giấy dó, phim nhựa.",
+  "license": "MIT",
+  "author": "HieuDev9999",
+  "scripts": { "test": "node --test", "build": "node build.mjs", "phong": "node tools/phong.mjs" },
+  "devDependencies": { "jsdom": "^31.3.0", "jsqr": "^1.4.0" }
+}
