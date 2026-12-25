@@ -4,6 +4,13 @@ Làm thiệp cưới online ngay trong trình duyệt và tải về một file 
 
 Không cần máy chủ, không cần tài khoản, không có quảng cáo chèn vào thiệp.
 
+![Trang soạn thiệp với mẫu Sơn mài](docs/man-hinh.jpg)
+
+Ba mẫu thiệp lúc đang mở, rồi khi đã mở xong:
+
+![Ba mẫu thiệp đang mở](docs/mo-thiep.jpg)
+![Ba mẫu thiệp đã mở](docs/trong-thiep.jpg)
+
 ## Làm được gì
 
 - Điền bên trái, thấy ngay tấm thiệp thật trong khung điện thoại bên phải.

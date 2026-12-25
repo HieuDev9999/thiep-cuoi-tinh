@@ -38,7 +38,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
+html { overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
 body { background: var(--giay); color: var(--muc); font: 400 16px/1.55 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, textarea, select { font: inherit; color: inherit; }
 h1, h2, h3 { font-weight: 600; line-height: 1.25; }
@@ -200,6 +200,7 @@ dialog::backdrop { background: rgba(27, 31, 30, .45); }
 @media (max-width: 479px) { .doi-cot, .hai-ba { grid-template-columns: 1fr; } .le-dau { flex-wrap: wrap; gap: 0 16px; } .le-ngay { display: grid; grid-template-columns: 3fr 2fr; gap: 0 12px; } #lam-moi { display: none; } .hop { padding: 18px 18px 22px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .cuoi { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--ke); }
+@media (max-width: 379px) { .dau { padding: 0 6px 0 12px; gap: 4px; } .b.nhe { padding: 9px 5px; font-size: 15px; } }
 
 </style>
 </head>
